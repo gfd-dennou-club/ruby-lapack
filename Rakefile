@@ -1,9 +1,9 @@
 require "rubygems"
+require "rubygems/package_task"
 require "rake/clean"
-require "rake/gempackagetask"
 require "rake/testtask"
 
-version = "1.5"
+version = "1.6"
 target_prefix = "numru"
 
 # get options
@@ -106,7 +106,7 @@ EOL
 end
 
 
-Rake::GemPackageTask.new(spec) do |pkg|
+Gem::PackageTask.new(spec) do |pkg|
   pkg.need_tar_gz = true
   pkg.need_tar_bz2 = true
 end
