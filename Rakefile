@@ -8,14 +8,14 @@ target_prefix = "numru"
 
 # get options
 destdir = ENV["DESTDIR"] || ""
-libdir = ENV["SITELIBDIR"] || Config::CONFIG["sitelibdir"]
-archdir = ENV["SITEARCHDIR"] || Config::CONFIG["sitearchdir"]
+libdir = ENV["SITELIBDIR"] || RbConfig::CONFIG["sitelibdir"]
+archdir = ENV["SITEARCHDIR"] || RbConfig::CONFIG["sitearchdir"]
 config_opts = ENV["CONFIG_OPTIONS"]
 
 NAME = "lapack"
 LIBS = FileList["lib/#{target_prefix}/*rb"]
 
-case Config::CONFIG["host_os"]
+case RbConfig::CONFIG["host_os"]
 when /darwin/
   extension = "bundle"
 else
@@ -113,7 +113,7 @@ end
 
 
 
-binary_pkg = "pkg/#{spec.name}-#{spec.version}-#{Config::CONFIG["arch"]}.gem"
+binary_pkg = "pkg/#{spec.name}-#{spec.version}-#{RbConfig::CONFIG["arch"]}.gem"
 gem_pkg = "pkg/#{spec.name}-#{spec.version}.gem"
 desc "Build binary package"
 task :binary_package => binary_pkg

@@ -61,7 +61,7 @@ unless find_library("lapack", nil)
   end
 end
 
-sitearchdir = Config::CONFIG["sitearchdir"]
+sitearchdir = RbConfig::CONFIG["sitearchdir"]
 dir_config("narray", sitearchdir, sitearchdir)
 gem_path = nil
 begin
