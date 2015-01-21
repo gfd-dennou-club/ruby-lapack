@@ -33,31 +33,23 @@ end
 
 
 
-dir_config("lapack")
-unless find_library("lapack", nil)
-  library_not_found("lapack",nil)
+%w(blas lapack).each do |lib|
+  dir_config(lib)
+  unless find_library(lib, nil)
+    library_not_found(lib,nil)
 
-  warn "LAPACK will be tried to find"
+    warn "#{lib.upcase} will be tried to find"
 
-  name = with_config("blas-name","blas_LINUX.a")
-  unless have_library(name)
-    lib_path = with_config("blas-lib","/usr/local/lib")
-    _libarg = LIBARG
-    LIBARG.replace "#{lib_path}/%s"
+    name = with_config("#{lib}-name","#{lib}_LINUX.a")
     unless have_library(name)
-      library_not_found("blas",name)
+      lib_path = with_config("#{lib}-lib","/usr/local/lib")
+      _libarg = LIBARG
+      LIBARG.replace "#{lib_path}/%s"
+      unless have_library(name)
+        library_not_found(lib,name)
+      end
+      LIBARG.replace _libarg
     end
-    LIBARG.replace _libarg
-  end
-  name = with_config("lapack-name","lapack_LINUX.a")
-  unless have_library(name)
-    lib_path = with_config("lapack-lib","/usr/local/lib")
-    _libarg = LIBARG
-    LIBARG.replace "#{lib_path}/%s"
-    unless have_library(name)
-      library_not_found("lapack",name)
-    end
-    LIBARG.replace _libarg
   end
 end
 
@@ -66,7 +58,13 @@ dir_config("narray", sitearchdir, sitearchdir)
 gem_path = nil
 begin
   require "rubygems"
-  if (spec = Gem.source_index.find_name("narray")).any?
+   spec = nil
+  if ( Gem.respond_to?(:source_index) )
+    spec = Gem.source_index.find_name("narray").last
+  else
+    spec = Gem::Specification.find_by_name("narray")
+  end
+  if spec
     gem_path = spec.last.full_gem_path
   end
 rescue LoadError
