@@ -3,7 +3,7 @@ require "rubygems/package_task"
 require "rake/clean"
 require "rake/testtask"
 
-version = "1.6"
+version = "1.7"
 target_prefix = "numru"
 
 # get options
