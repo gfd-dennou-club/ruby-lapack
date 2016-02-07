@@ -1,36 +1,36 @@
---- 
+---
 :name: dlag2s
 :md5sum: 669e5e37ddea7cbcff65fc0b9ae1eca2
 :category: :subroutine
-:arguments: 
-- m: 
+:arguments:
+- m:
     :type: integer
     :intent: input
-- n: 
+- n:
     :type: integer
     :intent: input
-- a: 
+- a:
     :type: doublereal
     :intent: input
-    :dims: 
+    :dims:
     - lda
     - n
-- lda: 
+- lda:
     :type: integer
     :intent: input
-- sa: 
+- sa:
     :type: real
     :intent: output
-    :dims: 
+    :dims:
     - ldsa
     - n
-- ldsa: 
+- ldsa:
     :type: integer
     :intent: input
-- info: 
+- info:
     :type: integer
     :intent: output
-:substitutions: 
+:substitutions:
   ldsa: MAX(1,m)
 :fortran_help: "      SUBROUTINE DLAG2S( M, N, A, LDA, SA, LDSA, INFO )\n\n\
   *  Purpose\n\
@@ -41,7 +41,7 @@
   *\n\
   *  RMAX is the overflow for the SINGLE PRECISION arithmetic\n\
   *  DLAG2S checks that all the entries of A are between -RMAX and\n\
-  *  RMAX. If not the convertion is aborted and a flag is raised.\n\
+  *  RMAX. If not the conversion is aborted and a flag is raised.\n\
   *\n\
   *  This is an auxiliary routine so there is no argument checking.\n\
   *\n\n\

@@ -1,42 +1,42 @@
---- 
+---
 :name: slag2
 :md5sum: 4299c5465453583eb5c3f7ba95c8c2df
 :category: :subroutine
-:arguments: 
-- a: 
+:arguments:
+- a:
     :type: real
     :intent: input
-    :dims: 
+    :dims:
     - lda
     - "2"
-- lda: 
+- lda:
     :type: integer
     :intent: input
-- b: 
+- b:
     :type: real
     :intent: input
-    :dims: 
+    :dims:
     - ldb
     - "2"
-- ldb: 
+- ldb:
     :type: integer
     :intent: input
-- safmin: 
+- safmin:
     :type: real
     :intent: input
-- scale1: 
+- scale1:
     :type: real
     :intent: output
-- scale2: 
+- scale2:
     :type: real
     :intent: output
-- wr1: 
+- wr1:
     :type: real
     :intent: output
-- wr2: 
+- wr2:
     :type: real
     :intent: output
-- wi: 
+- wi:
     :type: real
     :intent: output
 :substitutions: {}
@@ -91,7 +91,7 @@
   *          will always be positive.  If the eigenvalues are real, then\n\
   *          the first (real) eigenvalue is  WR1 / SCALE1 , but this may\n\
   *          overflow or underflow, and in fact, SCALE1 may be zero or\n\
-  *          less than the underflow threshhold if the exact eigenvalue\n\
+  *          less than the underflow threshold if the exact eigenvalue\n\
   *          is sufficiently large.\n\
   *\n\
   *  SCALE2  (output) REAL\n\
@@ -101,7 +101,7 @@
   *          eigenvalues are real, then the second (real) eigenvalue is\n\
   *          WR2 / SCALE2 , but this may overflow or underflow, and in\n\
   *          fact, SCALE2 may be zero or less than the underflow\n\
-  *          threshhold if the exact eigenvalue is sufficiently large.\n\
+  *          threshold if the exact eigenvalue is sufficiently large.\n\
   *\n\
   *  WR1     (output) REAL\n\
   *          If the eigenvalue is real, then WR1 is SCALE1 times the\n\

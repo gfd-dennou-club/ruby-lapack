@@ -1,36 +1,36 @@
---- 
+---
 :name: zlag2c
 :md5sum: 74fe0ffefcc616f52a172abaa7fccf0d
 :category: :subroutine
-:arguments: 
-- m: 
+:arguments:
+- m:
     :type: integer
     :intent: input
-- n: 
+- n:
     :type: integer
     :intent: input
-- a: 
+- a:
     :type: doublecomplex
     :intent: input
-    :dims: 
+    :dims:
     - lda
     - n
-- lda: 
+- lda:
     :type: integer
     :intent: input
-- sa: 
+- sa:
     :type: complex
     :intent: output
-    :dims: 
+    :dims:
     - ldsa
     - n
-- ldsa: 
+- ldsa:
     :type: integer
     :intent: input
-- info: 
+- info:
     :type: integer
     :intent: output
-:substitutions: 
+:substitutions:
   ldsa: MAX(1,m)
 :fortran_help: "      SUBROUTINE ZLAG2C( M, N, A, LDA, SA, LDSA, INFO )\n\n\
   *  Purpose\n\
@@ -40,7 +40,7 @@
   *\n\
   *  RMAX is the overflow for the SINGLE PRECISION arithmetic\n\
   *  ZLAG2C checks that all the entries of A are between -RMAX and\n\
-  *  RMAX. If not the convertion is aborted and a flag is raised.\n\
+  *  RMAX. If not the conversion is aborted and a flag is raised.\n\
   *\n\
   *  This is an auxiliary routine so there is no argument checking.\n\
   *\n\n\

@@ -152,7 +152,7 @@
   *\n\
   *        The first stage consists of deflating the size of the problem\n\
   *        when there are multiple singular values or if there is a zero\n\
-  *        in the Z vector. For each such occurence the dimension of the\n\
+  *        in the Z vector. For each such occurrence the dimension of the\n\
   *        secular equation problem is reduced by one. This stage is\n\
   *        performed by the routine SLASD7.\n\
   *\n\

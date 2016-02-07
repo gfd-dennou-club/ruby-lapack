@@ -91,7 +91,7 @@
   *  =========\n\
   *\n\
   *  N       (input) INTEGER\n\
-  *          The order of the matrix (subblock, if the matrix splitted).\n\
+  *          The order of the matrix (subblock, if the matrix split).\n\
   *\n\
   *  D       (input) REAL array, dimension (N)\n\
   *          The N diagonal elements of the diagonal matrix D.\n\

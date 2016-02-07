@@ -134,7 +134,7 @@
   *  L       (input/output) REAL             array, dimension (N)\n\
   *          On entry, the (N-1) subdiagonal elements of the unit\n\
   *          bidiagonal matrix L are in elements 1 to N-1 of L\n\
-  *          (if the matrix is not splitted.) At the end of each block\n\
+  *          (if the matrix is not split.) At the end of each block\n\
   *          is stored the corresponding shift as given by SLARRE.\n\
   *          On exit, L is overwritten.\n\
   *\n\
