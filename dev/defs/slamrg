@@ -40,7 +40,7 @@
   *\n\
   *  N1     (input) INTEGER\n\
   *  N2     (input) INTEGER\n\
-  *         These arguements contain the respective lengths of the two\n\
+  *         These arguments contain the respective lengths of the two\n\
   *         sorted lists to be merged.\n\
   *\n\
   *  A      (input) REAL array, dimension (N1+N2)\n\

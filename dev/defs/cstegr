@@ -98,7 +98,7 @@
   *  either an interval (VL,VU] or a range of indices IL:IU for the desired\n\
   *  eigenvalues.\n\
   *\n\
-  *  CSTEGR is a compatability wrapper around the improved CSTEMR routine.\n\
+  *  CSTEGR is a compatibility wrapper around the improved CSTEMR routine.\n\
   *  See SSTEMR for further details.\n\
   *\n\
   *  One important change is that the ABSTOL parameter no longer provides any\n\

@@ -90,7 +90,7 @@
   *      Householder transformations, reducing the original problem\n\
   *      into a \"bidiagonal least squares problem\" (BLS)\n\
   *  (2) Solve the BLS using a divide and conquer approach.\n\
-  *  (3) Apply back all the Householder tranformations to solve\n\
+  *  (3) Apply back all the Householder transformations to solve\n\
   *      the original least squares problem.\n\
   *\n\
   *  The effective rank of A is determined by treating as zero those\n\

@@ -92,7 +92,7 @@
   *\n\
   *  UPLO  (input) CHARACTER*1\n\
   *        On entry, UPLO specifies whether the input bidiagonal matrix\n\
-  *        is upper or lower bidiagonal, and wether it is square are\n\
+  *        is upper or lower bidiagonal, and whether it is square are\n\
   *        not.\n\
   *           UPLO = 'U' or 'u'   B is upper bidiagonal.\n\
   *           UPLO = 'L' or 'l'   B is lower bidiagonal.\n\

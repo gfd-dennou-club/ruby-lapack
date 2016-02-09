@@ -233,7 +233,7 @@
   *\n\
   *  INFO    (output) INTEGER\n\
   *          = 0:  successful exit\n\
-  *          > 0:  A problem occured in DLARRE.\n\
+  *          > 0:  A problem occurred in DLARRE.\n\
   *          < 0:  One of the called subroutines signaled an internal problem.\n\
   *                Needs inspection of the corresponding parameter IINFO\n\
   *                for further information.\n\

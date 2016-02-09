@@ -227,7 +227,7 @@
   *  INFO    (output) INTEGER\n\
   *          = 0:  successful exit\n\
   *\n\
-  *          > 0:  A problem occured in DLARRV.\n\
+  *          > 0:  A problem occurred in DLARRV.\n\
   *          < 0:  One of the called subroutines signaled an internal problem.\n\
   *                Needs inspection of the corresponding parameter IINFO\n\
   *                for further information.\n\

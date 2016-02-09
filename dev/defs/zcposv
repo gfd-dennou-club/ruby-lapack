@@ -167,7 +167,7 @@
   *               -3 : failure of CPOTRF\n\
   *               -31: stop the iterative refinement after the 30th\n\
   *                    iterations\n\
-  *          > 0: iterative refinement has been sucessfully used.\n\
+  *          > 0: iterative refinement has been successfully used.\n\
   *               Returns the number of iterations\n\
   *\n\
   *  INFO    (output) INTEGER\n\
