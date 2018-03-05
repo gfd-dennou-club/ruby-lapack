@@ -116,4 +116,8 @@ unless have_header("narray.h")
   exit(-1)
 end
 
+if have_func("zposvxx_")
+  $defs.each{|d| d.sub!("HAVE_ZPOSVXX_", "USEXBLAS")}
+end
+
 create_makefile("numru/lapack")
