@@ -64,12 +64,15 @@ class GgsvdTest < Test::Unit::TestCase
 
     define_method("test_#{method}") do
       k, l, alpha, beta, u, v, q, iwork, info, a, b = NumRu::Lapack.send(method, "U", "V", "Q", @a[rc], @b[rc])
-        assert_equal 0, info
-        assert_narray @gsv_exp[rc], alpha[k...k+l]/beta[k...k+l], 1.0e-4
-        assert_narray @u_exp[rc], u, 1.0e-4
-        assert_narray @v_exp[rc], v, 1.0e-4
-        assert_narray @q_exp[rc], q, 1.0e-4
+      q.shape[-1].times do |i|
+        q[true,i] = - q[true,i] if ( q[0,i] - @q_exp[rc][0,i] ).abs > 1.0e-4
       end
+      assert_equal 0, info
+      assert_narray @gsv_exp[rc], alpha[k...k+l]/beta[k...k+l], 1.0e-4
+      assert_narray @u_exp[rc], u, 1.0e-4
+      assert_narray @v_exp[rc], v, 1.0e-4
+      assert_narray @q_exp[rc], q, 1.0e-4
+    end
 
   end
 
