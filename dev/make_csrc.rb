@@ -86,6 +86,12 @@ def get_robj(name, type, flag=false)
   end
 end
 
+# pow(変数,2) を 変数 * 変数 に置き換える
+# GCC-15対応: pow()は浮動小数点数用の関数なので、整数の2乗には使わない
+def replace_pow_with_mult(expr)
+  return expr unless expr.is_a?(String)
+  expr.gsub(/pow\(([^,]+),\s*2\)/, '\1 * \1')
+end
 
 def get_input(name, type, dims, i, varset, sub_name, subst, indent=2)
   if dims.nil?
@@ -130,8 +136,8 @@ EOF
           end
         }
         code << <<"EOF"
-#{indent}if (NA_SHAPE#{j}(#{RBPREFIX}#{name}) != (#{dim}))
-#{indent}  rb_raise(rb_eRuntimeError, "shape #{j} of #{name} must be %d", #{dim});
+#{indent}if (NA_SHAPE#{j}(#{RBPREFIX}#{name}) != (#{replace_pow_with_mult(dim)}))
+#{indent}  rb_raise(rb_eRuntimeError, "shape #{j} of #{name} must be %d", #{replace_pow_with_mult(dim)});
 EOF
       else
         code << "#{indent}#{dim} = NA_SHAPE#{j}(#{RBPREFIX}#{name});\n"
@@ -142,8 +148,8 @@ EOF
             varset.push s
           else
             code << <<EOF
-#{indent}if (#{dim} != (#{s}))
-#{indent}  rb_raise(rb_eRuntimeError, "shape #{j} of #{name} must be %d", #{s});
+#{indent}if (#{dim} != (#{replace_pow_with_mult(s)}))
+#{indent}  rb_raise(rb_eRuntimeError, "shape #{j} of #{name} must be %d", #{replace_pow_with_mult(s)});
 EOF
           end
         end
@@ -546,7 +552,7 @@ EOF
             raise "undefined #{d}  #{name} #{sub_name}"
           end
         }
-        code << "    shape[#{k}] = #{dim};\n"
+        code << "    shape[#{k}] = #{replace_pow_with_mult(dim)};\n"
       }
       code << <<"EOF"
     #{RBPREFIX}#{name} = na_make_object(#{NATYPES[type]}, #{dims.length}, shape, cNArray);
@@ -581,7 +587,7 @@ EOF
           end
         }
         d = outdims && dim != od ? "MAX(#{dim}, #{od})" : dim
-        code << "    shape[#{k}] = #{d};\n"
+        code << "    shape[#{k}] = #{replace_pow_with_mult(d)};\n"
       }
       code << <<"EOF"
     #{RBPREFIX}#{name}_out__ = na_make_object(#{NATYPES[type]}, #{dims.length}, shape, cNArray);
@@ -637,14 +643,14 @@ EOF
         }
       }
       len = dims.collect{|dim| "(#{dim})"}.join("*")
-      code << "  #{name} = ALLOC_N(#{type}, #{len});\n"
+      code << "  #{name} = ALLOC_N(#{type}, #{replace_pow_with_mult(len)});\n"
     end
   }
   code << "\n"
 
 
   cargs = arg_names.collect{|name|
-    block== name ? RBPREFIX+name : args[name][:dims] ? name : "&"+name
+    block== name ? "((L_fp)(void (*)(void))(#{RBPREFIX}#{name}))" : args[name][:dims] ? name : "&"+name
   }
   if sub_type == :function
     if /complex/ =~ func_type || func_type == "char"
@@ -791,7 +797,7 @@ def generate_code(fnames, names, debug)
       sub_names.push sub_name
       if flag
         cfname = File.join(TOPDIR, "ext","#{sub_name}.c")
-        if File.exists?(cfname)
+        if File.exist?(cfname)
           code_org = File.read(cfname)
           next if code_org == code
         end
