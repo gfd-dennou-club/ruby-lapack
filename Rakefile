@@ -98,7 +98,6 @@ EOL
   s.author = "Seiya Nishizawa"
   s.email = "seiya@gfd-dennou.org"
   s.homepage = "http://ruby.gfd-dennou.org/products/ruby-lapack/"
-  s.has_rdoc = false
   s.files = PKG_FILES
   s.test_files = TEST_FILES
   s.add_dependency('narray')
